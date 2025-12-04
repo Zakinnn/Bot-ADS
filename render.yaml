@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ghost-traffic-bot
+    runtime: python
+    plan: free  # GRATUITO!
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn render_bot:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: tmp
+      mountPath: /tmp
+      sizeGB: 1
